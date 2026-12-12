@@ -124,7 +124,11 @@ docker compose version >/dev/null 2>&1 || { warn "нет docker compose plugin";
 # ------------------------------------------------------------
 # 4. Подъём стека
 # ------------------------------------------------------------
+#меняем расширение docker-compose 
+mv docker-compose.xml docker-compose.yml
+
 log "поднимаем стек: docker compose up -d"
+
 docker compose up -d
 
 # ------------------------------------------------------------
