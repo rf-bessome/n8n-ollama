@@ -1,0 +1,99 @@
+{
+  "name": "Чат с qwen2.5-coder:7b (Ollama)",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "a1b2c3d4-0001-4a01-9100-chattrigger01",
+      "name": "При старте чата",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [-220, 0],
+      "webhookId": "qwen25coder-chat"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chatInput }}",
+        "options": {
+          "systemMessage": "Ты — опытный ассистент по разработке на базе qwen2.5-coder. Отвечай кратко и по делу. Код оформляй в блоках ``` с указанием языка. Если задача неоднозначна — уточни перед тем, как писать код."
+        }
+      },
+      "id": "a1b2c3d4-0002-4a01-9100-aiagent0001",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.9,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "model": "qwen2.5-coder:7b",
+        "options": {
+          "temperature": 0.4,
+          "format": "text",
+          "keepModel": true,
+          "numCtx": 8192
+        }
+      },
+      "id": "a1b2c3d4-0003-4a01-9100-ollamamodel1",
+      "name": "Ollama Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [-80, 224]
+    },
+    {
+      "parameters": {
+        "sessionIdType": "fromInput",
+        "contextWindowLength": 10
+      },
+      "id": "a1b2c3d4-0004-4a01-9100-simplememory1",
+      "name": "Simple Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [64, 224]
+    }
+  ],
+  "connections": {
+    "При старте чата": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
